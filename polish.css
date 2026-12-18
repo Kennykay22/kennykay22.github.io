@@ -15,11 +15,11 @@ body{background:radial-gradient(ellipse at 87% 6%,#ecdac7 0%,transparent 34rem),
 .hero-actions .button{border-radius:7px;transition:background .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
 .hero-actions .button:hover{transform:translateY(-2px)}
 .profile-link{display:inline-flex;align-items:center;min-height:44px}
-.signature{position:relative;overflow:hidden;margin:0;min-width:0;aspect-ratio:1.04;background:#202820;color:var(--paper);border:1px solid #37443a;border-radius:18px;box-shadow:0 18px 38px #211a1726;isolation:isolate}
-.signature svg{display:block;width:100%;height:100%}
-.signature .trace{transform-origin:190px 166px;animation:settle-in 1100ms var(--ease) both}
-@keyframes settle-in{from{transform:scale(.94);opacity:.2}to{transform:scale(1);opacity:1}}
-.signature-label{position:absolute;inset:auto 16px 13px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #60715d;padding-top:10px;background:#202820;color:#edeadd;font-size:.81rem}
+
+
+
+
+
 .about{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(22px,6vw,75px);padding-bottom:clamp(36px,6vw,74px)}
 .about h2{font-size:clamp(2rem,4.6vw,3.8rem);margin-bottom:15px}
 .about-copy>p{max-width:55ch}
@@ -35,8 +35,32 @@ body{background:radial-gradient(ellipse at 87% 6%,#ecdac7 0%,transparent 34rem),
 .skill-group p{font-size:.94rem;margin-bottom:10px;line-height:1.45}
 .skill-panel .tag{font-size:.81rem;border-color:#b7b9a7;background:#f2efe4;border-radius:5px}
 .foot{border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
-@media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero{gap:24px}.hero h1{font-size:clamp(3.5rem,15vw,6.6rem)}.signature{width:100%;max-width:440px;aspect-ratio:2.05;box-shadow:0 12px 28px #211a171d}.signature svg{position:absolute;inset:-12% 0 auto;height:117%}.signature-label{bottom:9px;padding-top:7px}.about{gap:24px}}
-@media(max-width:380px){.top nav a{padding-inline:7px}.brand{gap:7px}.hero .over{letter-spacing:.02em}.signature-label{font-size:.75rem}}
-@media(prefers-reduced-motion:reduce){.signature .trace{animation:none}.hero-actions .button,.top nav a{transition:none}.hero-actions .button:hover{transform:none}}
+@media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero{gap:24px}.hero h1{font-size:clamp(3.5rem,15vw,6.6rem)}.about{gap:24px}}
+@media(max-width:380px){.top nav a{padding-inline:7px}.brand{gap:7px}.hero .over{letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){.hero-actions .button,.top nav a{transition:none}.hero-actions .button:hover{transform:none}}
 
 @media(max-width:355px){.brand span:not(.mark){display:none}.top nav a{padding-inline:10px}}
+
+/* Profile-first redesign. The project cards retain their original colours. */
+:root{--surface:#fff;--line:#d5dde8;--accent:#2548bd}
+body{background:#f7f9fc;color:#141d32}
+.top{background:#f7f9fcf5;border-color:#d5dde8}
+.brand .mark{background:#14213d;color:#fff}
+.top nav a:hover,.top nav a[aria-current="location"]{background:#e5edfc;color:#2548bd}
+.hero{display:block;position:relative;padding:clamp(54px,9vw,126px) 0 clamp(42px,8vw,95px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2) 0 0;background:radial-gradient(ellipse at 86% 32%,#dce8ff 0,transparent 58%);pointer-events:none;z-index:-1}
+.hero-copy{position:relative;max-width:49rem}
+.hero .over{color:#2548bd;font-size:.875rem;letter-spacing:.075em;margin-bottom:clamp(16px,2.4vw,27px)}
+.hero h1{color:#141d32;font-size:clamp(2.875rem,8.2vw,7.25rem);max-width:100%;margin:0 0 clamp(19px,3vw,30px);letter-spacing:-.075em;line-height:1.04;text-wrap:balance}
+.hero h1 span{display:inline;color:#2548bd}
+.hero .lede{color:#39465c;max-width:52ch;margin-bottom:24px}
+.hero-actions .button{background:#2548bd;border-color:#2548bd;color:#fff;border-radius:8px}
+.hero-actions .button:hover{background:#17338e;border-color:#17338e}
+.profile-link{color:#1d3895}
+.about{border-color:#d5dde8}
+.about .profile-eyebrow{color:#2548bd}
+.about h2,.skill-panel h3{color:#141d32}
+.about .timeline li{border-color:#5975d0}
+.skill-panel{border-color:#d5dde8;background:#fff;box-shadow:0 10px 24px #192a4410}
+.skill-panel .tag{background:#f0f4fc;border-color:#ccd8ef}
+@media(max-width:550px){.hero h1{max-width:10ch;text-wrap:initial}.hero .over{letter-spacing:.025em}}
