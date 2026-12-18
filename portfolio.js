@@ -21,3 +21,20 @@
   addEventListener('hashchange', refresh);
   mark();
 })();
+
+(() => {
+  const steps = [
+    ['Twig · Formulaire', 'Saisir une mission', 'Un membre renseigne la destination, l’objectif, la durée et l’équipage de sa mission.', 'destination', 'Mars'],
+    ['Symfony · Permissions', 'Vérifier qui peut modifier', 'Un autre membre peut consulter la mission, mais seul son auteur peut la modifier ou la supprimer.', 'action · modifier', 'Auteur uniquement'],
+    ['Doctrine · MariaDB', 'Enregistrer la mission', 'Doctrine relie la mission à son auteur. MariaDB conserve les comptes, les missions et les commentaires.', 'relation', 'Mission → Auteur'],
+  ];
+  const fields = ['tech','title','desc','label','value'].map(name => document.getElementById('step-' + name));
+  const buttons = Array.from(document.querySelectorAll('.pipeline [data-step]'));
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((other, i) => other.setAttribute('aria-pressed', String(i === index)));
+      fields.forEach((field, i) => { field.textContent = steps[index][i]; });
+    });
+  });
+})();
