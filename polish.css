@@ -59,3 +59,20 @@ body{background:var(--paper)}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.hero,.about{grid-template-columns:1fr}.hero{row-gap:24px}.hero-index{margin-bottom:7px}.hero h1{font-size:clamp(3.8rem,13vw,6.2rem)}.workbench{max-width:540px;width:100%}.about{grid-template-areas:"heading" "story" "tools" "edu"}.bench-main h2 br{display:none}}
 @media(max-width:380px){.brand{gap:7px}.brand span:not(.mark){font-size:.72rem}.top nav a{padding-inline:7px}.bench-bar,.bench-foot{font-size:.62rem;padding-inline:12px}.bench-main{padding-inline:12px}.hero-index{font-size:.66rem}.hero-actions{gap:6px 12px}.hero-actions .button,.hero-actions .profile-link{font-size:.78rem}.hero-actions .button{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.hero-actions .button:hover{transform:none}}
+
+/* Two walkthroughs, one notebook. */
+.bench-switch{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:10px 12px;border:1px solid #c7b9aa;background:#eee3d7;border-radius:7px;isolation:isolate}
+.bench-switch[hidden]{display:none}
+.bench-switch::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 6px);border-radius:4px;background:#a33018;transform:translateX(var(--thumb,0));transition:transform .28s var(--ease);z-index:-1}
+.workbench[data-project="1"] .bench-switch{--thumb:calc(100% + 4px)}
+.bench-switch button{min-width:0;min-height:44px;background:transparent;border:0;border-radius:4px;color:#43352c;cursor:pointer;font:700 clamp(.76rem,1.3vw,.93rem) system-ui,sans-serif;transition:color .18s var(--ease)}
+.bench-switch button span{font:400 .67rem ui-monospace,monospace;margin-right:4px}
+.bench-switch button[aria-selected="true"]{color:#fffaf0}
+.bench-switch button:focus-visible{outline:2px solid #6f281a;outline-offset:2px}
+.bench-viewport{overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;border-top:1px solid #d5c7b5}
+.bench-track{display:grid;grid-template-columns:repeat(2,100%);align-items:stretch;transition:transform .32s var(--ease)}
+.workbench[data-project="1"] .bench-track{transform:translateX(-100%)}
+.bench-track .bench-main{min-width:0;display:grid;grid-template-rows:auto auto auto 1fr}
+.bench-track .pipeline{align-self:start}
+.bench-track .bench-result{align-self:stretch}
+@media(max-width:380px){.bench-switch{margin-inline:8px}.bench-switch button span{margin-right:2px}}
