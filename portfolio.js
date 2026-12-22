@@ -27,7 +27,7 @@
   if (!notebook) return;
   const tabs = Array.from(notebook.querySelectorAll('[role="tab"]'));
   const panels = Array.from(notebook.querySelectorAll('[role="tabpanel"]'));
-  const notes = ['Exemple fictif', 'Explorateur interactif'];
+  const notes = ["Exemple fictif","Explorateur interactif","Exercice de démonstration","Schéma de fonctionnement","Exemple fictif"];
   const steps = [
     [
       ['Twig · Formulaire', 'Saisir une mission', 'Un membre renseigne la destination, l’objectif, la durée et l’équipage de sa mission.', 'destination', 'Mars'],
@@ -39,14 +39,18 @@
       ['Sélection · Fiche planète', 'Passer de la carte aux données', 'Sélectionner une planète permet de consulter ses données, comme sa distance au Soleil et sa température.', 'Exemple', 'Mars → fiche planète'],
       ['Données · Comparaison', 'Comparer deux planètes', 'La vue de comparaison met les distances et les températures côte à côte sur des critères communs.', 'Exemple', 'Terre ↔ Mars'],
     ],
+    [["Audio · Timeline","Repérer l’accord actif","Le temps de lecture sélectionne l’accord courant et prépare le suivant dans une timeline de repères.","exercice","Am → C"],["Canvas 2D · Tablature","Synchroniser l’affichage","La tablature, le doigté et le guitariste lisent la même horloge : déplacer la lecture met à jour chaque vue.","source de temps","audio.currentTime"],["Lecture · Boucle","Répéter un passage","Le réglage de vitesse et la boucle permettent de travailler une transition sans recommencer tout le morceau.","exercice lent","50 % · boucle"]],
+    [["ESP8266 · Entrées","Observer l’environnement","Une photorésistance mesure la lumière ambiante ; un capteur infrarouge détecte une présence.","entrées","LDR + IR"],["C++ · Filtrage","Stabiliser les signaux","Le lissage exponentiel limite les sauts de luminosité et l’anti-rebond évite les déclenchements parasites.","anti-rebond","200 ms"],["PWM · Séquence","Animer le portail","La détection déclenche le buzzer, un fondu et un effet de respiration avant le retour au mode ambiance.","cycle","Ambiance → Portail"]],
+    [["DOM · Formulaire","Ajouter un ingrédient","Le formulaire vérifie le nom et une quantité positive avant d’ajouter l’ingrédient aux choix disponibles.","ingrédient","Cheddar × 3"],["JavaScript · Validation","Contrôler la quantité","Avant de créer un burger, le code compte les occurrences de chaque ingrédient personnalisé et vérifie que le stock suffit.","demande","2 ≤ 3"],["LocalStorage · JSON","Déduire et sauvegarder","Une fois le burger créé, les quantités utilisées sont déduites ; le stock des ingrédients est sauvegardé dans le navigateur.","stock restant","Cheddar × 1"]],
   ];
   let active = 0;
   function show(index, moveFocus = false) {
-    if (index === active) return;
+    if (index === active || index < 0 || index >= tabs.length) return;
     if (moveFocus || panels[active].contains(document.activeElement)) tabs[index].focus();
     active = index;
     notebook.dataset.project = String(index);
-    notebook.querySelector('#bench-figure').textContent = '0' + (index + 1) + ' / 02';
+    notebook.style.setProperty('--project-offset', `${-100 * index}%`);
+    notebook.querySelector('#bench-figure').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(tabs.length).padStart(2, '0');
     notebook.querySelector('#bench-note').textContent = notes[index];
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
@@ -57,7 +61,7 @@
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => show(i));
     tab.addEventListener('keydown', event => {
-      const keys = {ArrowLeft: 1 - i, ArrowRight: 1 - i, Home: 0, End: 1};
+      const keys = {ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1};
       if (!Object.hasOwn(keys, event.key)) return;
       event.preventDefault();
       show(keys[event.key], true);
@@ -85,7 +89,7 @@
     if (!start || event.pointerId !== start.id) return;
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
     start = undefined;
-    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(dx < 0 ? 1 : 0);
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(active + (dx < 0 ? 1 : -1));
   }, {passive:true});
   notebook.querySelector('.bench-switch').hidden = false;
 })();
