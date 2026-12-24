@@ -140,3 +140,28 @@
   });
   inventory();
 })();
+
+(() => {
+  const select=document.getElementById('jarvis-state');
+  if(!select)return;
+  const demo=document.querySelector('.jarvis-demo');
+  const particles=[...document.querySelectorAll('#jarvis-points circle')];
+  const status=document.getElementById('jarvis-status'), mode=document.getElementById('jarvis-mode');
+  const states={idle:['VEILLE','Veille : distribution organique des particules.'],listening:['ÉCOUTE','Écoute simulée : les points se rapprochent du centre.'],thinking:['RÉFLEXION','Réflexion simulée : le nuage se structure en réseau.'],speaking:['RÉPONSE','Réponse simulée : la formation s’étend en ondulation.'],working:['ACTION','Action simulée : les particules dessinent un flux directionnel.'],error:['ERREUR','Erreur simulée : le noyau se contracte et devient ambré.']};
+  const render=()=>{
+    const state=select.value;
+    if(!Object.hasOwn(states,state))return;
+    demo.dataset.state=state; mode.textContent=states[state][0];status.textContent=states[state][1];
+    particles.forEach((point,i)=>{
+      const a=i*2.39996323,r=Math.sqrt((i+.5)/particles.length);
+      let x=Math.cos(a)*r*(76+13*Math.sin(3*a)),y=Math.sin(a)*r*(57+12*Math.cos(2*a));
+      if(state==='listening'){x*=.57;y*=.77;}
+      if(state==='thinking'){x=((i%15)-7)*12+(Math.floor(i/15)%2)*6;y=(Math.floor(i/15)-4.5)*12;}
+      if(state==='speaking'){x*=1.28;y*=.86;y+=13*Math.sin(x/22);}
+      if(state==='working'){x=(i/(particles.length-1)-.5)*214;y=32*Math.sin(x/31)+(i%5-2)*7;}
+      if(state==='error'){x*=.39;y*=.39;}
+      point.style.transform='translate('+(155+x).toFixed(2)+'px,'+(100+y).toFixed(2)+'px)';
+    });
+  };
+  select.addEventListener('change',render);render();
+})();

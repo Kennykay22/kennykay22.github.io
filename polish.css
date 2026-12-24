@@ -68,7 +68,7 @@ body{background:var(--paper)}
 .bench-switch button[aria-selected="true"]{color:#fffaf0;background:#a33018}
 .bench-switch button:focus-visible{outline:2px solid #6f281a;outline-offset:2px}
 .bench-viewport{overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;border-top:1px solid #d5c7b5}
-.bench-track{display:grid;grid-template-columns:repeat(5,100%);align-items:stretch;transform:translateX(var(--project-offset,0%));transition:transform .32s var(--ease)}
+.bench-track{display:grid;grid-template-columns:repeat(6,100%);align-items:stretch;transform:translateX(var(--project-offset,0%));transition:transform .32s var(--ease)}
 .bench-track .bench-main{min-width:0;display:grid;grid-template-rows:auto auto auto 1fr}
 .bench-track .pipeline{align-self:start}
 .bench-track .bench-result{align-self:stretch}
@@ -162,7 +162,7 @@ body{background:var(--paper)}
 .lab-shell{border:1px solid #bcae9e;border-radius:14px;overflow:hidden;background:#fffaf0;box-shadow:0 16px 36px #5d442817}
 .lab-bar{padding:12px 18px;background:#ede2d4;border-bottom:1px solid #bcae9e;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;color:#51483b}
 .lab-bar i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#a33018}
-.lab-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px;border:1px solid #c9bba8;background:#eee3d7;padding:4px;border-radius:8px}
+.lab-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px;border:1px solid #c9bba8;background:#eee3d7;padding:4px;border-radius:8px}
 .lab-tabs[hidden],.lab-panel[hidden]{display:none}
 .lab-tabs button{min-width:0;min-height:44px;border:0;border-radius:5px;background:transparent;color:#43352c;font:700 .88rem/1.2 system-ui,sans-serif;cursor:pointer;transition:background .28s var(--motion-ease),color .22s}
 .lab-tabs button span{font:.68rem ui-monospace,monospace;margin-right:3px}
@@ -236,3 +236,8 @@ body{background:var(--paper)}
 @media(max-width:760px){.case-grid{grid-template-columns:1fr;gap:12px}.case-study summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.case-study summary .case-index{grid-column:1}.case-study summary strong{grid-column:1;grid-row:2}.case-study summary .case-plus{grid-column:2;grid-row:1/3}.case-actions .button{font-size:.75rem}.lab-heading,.lab-panel,.contact-card{grid-template-columns:1fr}.lab-heading{gap:12px}.lab-tabs{display:flex;flex-wrap:wrap}.lab-tabs button{flex:1 1 30%;font-size:.8rem}.lab-copy h4{margin-bottom:10px}.lab-visual{min-height:250px}#projet .case-study{margin-top:-15px;margin-bottom:35px}}
 @media(max-width:470px){.top{gap:5px}.brand>span:not(.mark){display:none}.top nav{gap:0}.top nav a{font-size:.76rem;padding-inline:8px}.case-study summary{padding:12px 14px}.lab-bar{font-size:.62rem;padding-inline:11px}.lab-tabs{margin:8px}.lab-tabs button{font-size:.74rem;min-height:44px}.lab-tabs button span{font-size:.6rem}.lab-section .section-head span{text-align:right;font-size:.7rem}.contact-card{padding:22px}.lab-visual{padding:14px}.hero-actions{gap:6px 12px}}
 @media(prefers-reduced-motion:reduce){.rick-portal.is-active div:first-child,.case-study[open] .case-inner,.lab-panel.lab-enter{animation:none!important}}
+
+/* JARVIS: standalone visual preview, not the desktop app. */
+.wip-badge{display:inline-block;margin:.35rem 0 0;padding:2px 6px;border:1px solid #a87b53;color:#784226;background:#f8e6ce;font-size:.68rem;letter-spacing:.03em}
+.jarvis-demo{background:#192521}.jarvis-neural{display:block;width:100%;height:auto;max-height:300px;border:1px solid #52695a;border-radius:4px;background:#1a2a23}.jarvis-neural circle{fill:#c7e9dd;transition:transform .65s cubic-bezier(.22,1,.36,1),fill .35s}.jarvis-demo[data-state="error"] circle{fill:#ffb381}.jarvis-demo[data-state="thinking"] circle{fill:#82d8c6}.jarvis-demo[data-state="working"] circle{fill:#f4d0a6}
+@media(prefers-reduced-motion:reduce){.jarvis-neural circle{transition:none}}
