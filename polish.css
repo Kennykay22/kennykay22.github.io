@@ -274,3 +274,29 @@ body{background:var(--paper)}
 .jarvis-provenance{margin:10px 0 0}
 @media(max-width:470px){.jarvis-milestones{grid-template-columns:1fr}.jarvis-milestones div{flex-direction:row;align-items:center;gap:12px}.jarvis-levels button{font-size:.71rem}}
 @media(prefers-reduced-motion:reduce){#jarvis-points,#jarvis-edges,#jarvis-stars{transition:none}.jarvis-neural .atlas-link.is-recalled{animation:none}}
+
+/* Concept imagery: preserve the original technical diagram behind an accessible switch. */
+.project-art{position:relative;margin:0;min-width:0;min-height:290px;align-self:stretch;overflow:hidden;background:#1a211e;isolation:isolate;border-left:1px solid #6c6d60;}
+.diagram:has(.project-art){display:block;position:relative;padding:0;min-height:330px;}
+.diagram .project-art{width:100%;height:100%;min-height:330px;border:0;}
+.extra-card:has(.project-art){grid-template-columns:1.28fr 1fr;align-items:stretch;}
+.project-art .concept-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .75s cubic-bezier(.22,1,.36,1);}
+.project-art .technical-art{position:absolute;inset:0;display:grid;place-items:center;padding:18px 20px 46px;background:#272e29;}
+.project-art .technical-art[hidden],.project-art .concept-art[hidden]{display:none;}
+.project-art .technical-art svg{width:100%;height:auto;max-height:100%;max-width:520px;justify-self:center;padding:0;}
+.project-art::after{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(transparent,#101410b0);z-index:1;pointer-events:none;}
+.art-caption{position:absolute;bottom:12px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2;color:#f5f2ea;font-size:.63rem;letter-spacing:.045em;}
+.art-index,.art-label,.art-switch{background:#1b201de8;border:1px solid #ffffff36;border-radius:3px;padding:6px 8px;white-space:nowrap;}
+.art-label{overflow:hidden;text-overflow:ellipsis;}
+.art-switch{margin-left:auto;color:inherit;font:inherit;cursor:pointer;min-height:44px;}
+.art-switch:hover,.art-switch[aria-pressed=true]{color:#1a1b18;background:#f5f2ea;}
+.art-switch:focus-visible{outline:2px solid #ff9f83;outline-offset:3px;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.extra-card:hover .concept-art,.project:hover .concept-art{transform:scale(1.035)}}
+@media(max-width:680px){
+ .extra-card:has(.project-art){grid-template-columns:1fr}
+ .project-art,.diagram .project-art{min-height:0;height:auto;aspect-ratio:3/2;border-left:0;border-top:1px solid #6c6d60;}
+ .diagram:has(.project-art){min-height:0;border:0;}
+ .art-caption{bottom:8px;left:8px;right:8px;gap:4px;}
+ .art-index{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.project-art .concept-art{transition:none;transform:none!important;}}

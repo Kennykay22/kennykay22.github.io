@@ -94,3 +94,13 @@
   }, {passive:true});
   notebook.querySelector('.bench-switch').hidden = false;
 })();
+
+;document.querySelectorAll('.art-switch').forEach(button=>{
+ const panel=button.closest('.project-art'), technical=panel.querySelector('.technical-art'), art=panel.querySelector('.concept-art'), label=panel.querySelector('.art-label');
+ button.addEventListener('click',()=>{
+   const show=button.getAttribute('aria-pressed')!=='true';
+   button.setAttribute('aria-pressed',String(show)); technical.hidden=!show; art.hidden=show;
+   label.textContent=show?'Schéma technique':'Illustration conceptuelle · IA';
+   button.textContent=show?'Illustration ↗':'Schéma ↗';
+ });
+});
