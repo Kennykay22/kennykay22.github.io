@@ -1,0 +1,51 @@
+/* Landing page only: editorial brutalism, sculptural visual, tactile notebook. */
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(28px,5vw,76px);row-gap:0;padding-bottom:clamp(40px,6vw,78px)}
+.hero-index{margin-bottom:clamp(36px,5vw,66px)}
+.hero-copy{min-width:0;padding:16px 0 24px}
+.hero-role{display:flex;align-items:center;gap:8px;color:#7e3020;margin:0 0 22px;font-size:.73rem;font-weight:700;letter-spacing:.08em}
+.hero-role span{display:inline-block;width:23px;height:2px;background:#a33018}
+.hero h1{font-size:clamp(3.35rem,8.35vw,7.85rem);line-height:.86;letter-spacing:-.088em;margin:0 0 26px}
+.hero .lede{max-width:39ch;line-height:1.55;font-size:clamp(1.05rem,1.7vw,1.28rem)}
+.hero-actions{gap:10px 20px}
+.hero-art{margin:0;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+.hero-art-stage{position:relative;overflow:hidden;background:#151515;isolation:isolate;aspect-ratio:4/3;min-height:0;border:1px solid #252521}
+.hero-art-stage picture{position:absolute;inset:0;display:block;overflow:hidden}
+.hero-art-stage img{width:100%;height:100%;display:block;object-fit:cover;transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) scale(1.04);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.hero-art-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0b0b0b9c,transparent 23%,transparent 80%,#0b0b0bc2);z-index:2}
+.hero-particles{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.hero-art-top,.hero-art-bottom{position:absolute;left:17px;right:17px;display:flex;align-items:center;justify-content:space-between;color:#f5f2ea;z-index:3;gap:10px;pointer-events:none;font-size:.66rem;letter-spacing:.08em}
+.hero-art-top{top:14px}.hero-art-bottom{bottom:14px}
+.hero-art-beacon{display:flex;align-items:center;gap:7px}.hero-art-beacon i{width:6px;height:6px;background:#e98658;display:inline-block;border-radius:50%}
+.hero-art-bottom span:last-child{font-size:1.15rem;line-height:1;color:#e98658}
+.hero-art-caption{padding:9px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#66675f}
+.hero-art-caption span{font-size:.64rem;letter-spacing:.06em}
+.hero-art-caption span:last-child{text-align:right}
+.hero>.workbench{grid-column:1/-1;width:100%;max-width:none;margin-top:clamp(36px,5vw,60px);box-shadow:none;border-radius:2px}
+.hero>.workbench .bench-bar{border-radius:0;background:#e9dfd2}
+.hero>.workbench .bench-switch{margin:10px 14px;border-radius:2px}
+.hero>.workbench .bench-switch button{border-radius:2px}
+@media(min-width:761px){
+ .hero>.workbench .bench-switch button{flex:1 1 0}
+ .hero>.workbench .bench-track .bench-main{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;grid-template-areas:"title actions" "intro result";column-gap:clamp(20px,4vw,70px);row-gap:10px;padding:24px 32px;align-content:start}
+ .hero>.workbench .bench-main h2{grid-area:title;font-size:clamp(1.8rem,3.8vw,3rem)}
+ .hero>.workbench .bench-intro{grid-area:intro;margin:0;align-self:start}
+ .hero>.workbench .pipeline{grid-area:actions;margin:0}
+ .hero>.workbench .bench-result{grid-area:result;min-height:138px}
+ .hero>.workbench .bench-result p:not(.bench-tag){min-height:0}
+}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;row-gap:22px;padding-bottom:40px}
+ .hero-index{margin-bottom:0}
+ .hero-copy{padding:0}
+ .hero h1{font-size:clamp(3.8rem,13vw,6.2rem)}
+ .hero-role{margin-bottom:17px}
+ .hero .lede{max-width:45ch}
+ .hero-art{max-width:none}
+ .hero-art-caption{padding-top:7px}
+ .hero>.workbench{margin-top:5px}
+ .hero-art-stage img{transform:none}
+}
+@media(max-width:380px){.hero-art-top,.hero-art-bottom{left:10px;right:10px;font-size:.59rem}.hero-art-caption span{font-size:.57rem}}
+@keyframes hero-art-enter{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:no-preference){.motion-enabled .hero-art-stage{animation:hero-art-enter .9s .15s cubic-bezier(.22,1,.36,1) both}.motion-enabled .hero-role{animation:portfolio-arrive .6s both}}
+@media(prefers-reduced-motion:reduce){.hero-art-stage img{transform:none!important}.hero-particles{display:none!important}}

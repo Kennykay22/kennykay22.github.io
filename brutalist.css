@@ -1,0 +1,101 @@
+/* A single design system: paper, ink, terracotta, honest geometry. */
+:root{--paper:#f5f2ea;--ink:#191a18;--muted:#565850;--line:#b8b6ac;--surface:#faf8f1;--accent:#a33018;--dark:#1b1c19}
+body{background:var(--paper);color:var(--ink)}
+.wrap{width:min(1200px,calc(100% - 88px))}
+.top{background:#f5f2eaf5;border-bottom:1px solid var(--ink);backdrop-filter:blur(8px)}
+.brand .mark{border-radius:0;font-size:.81rem;letter-spacing:-.03em}
+.top nav a{border-radius:0}
+.top nav a:hover,.top nav a[aria-current="location"]{background:transparent;color:var(--accent)}
+.button,.tag,.workbench,.bench-switch,.bench-switch button,.pipeline button,.bench-result,.case-study,.case-plus,.lab-shell,.lab-tabs,.lab-tabs button,.lab-button,.lab-copy select,.lab-visual,.demo-terminal,.contact-card,.cv-block,.cv-icon,.skill-panel .tag,.story-row>span,.extra-card,.project,.jarvis-levels button,.jarvis-views button,.jarvis-milestones div,.jarvis-neural,.art-index,.art-label,.art-switch{border-radius:0!important}
+.workbench,.lab-shell,.cv-block,.project,.extra-card,.bench-switch button,.lab-tabs button{box-shadow:none!important}
+.button,.lab-button{letter-spacing:.025em;min-height:44px}
+.hero .hero-role{letter-spacing:.065em}.hero-role span{display:none}
+.hero-art-beacon i{border-radius:0}.hero-art-bottom span:last-child{font-family:ui-monospace,monospace}
+.hero-art-caption{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
+.hero>.workbench{border:1px solid var(--ink)}
+.bench-bar,.bench-foot,.lab-bar{background:var(--paper);border-color:var(--line);padding:12px 18px;font-size:.75rem}
+.bench-bar i,.lab-bar i{border-radius:0;animation:none}
+.bench-switch,.lab-tabs{background:transparent;padding:0;gap:0;border:1px solid var(--line)}
+.bench-switch button+button,.lab-tabs button+button{border-left:1px solid var(--line)}
+.bench-switch button[aria-selected="true"],.lab-tabs button[aria-selected="true"],.pipeline button[aria-pressed="true"],.jarvis-levels button[aria-pressed="true"],.jarvis-views button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+.bench-main{background:var(--surface);background-image:none}
+.bench-result{background:var(--paper);border-color:var(--line)}
+.pipeline button,.jarvis-levels button,.jarvis-views button{background:transparent;border-color:var(--line)}
+.bench-tag,.case-role,.lab-copy .lab-label{color:var(--accent)}
+.profile-heading h2{font-size:clamp(2.6rem,5.9vw,5.4rem)}
+.about{border-top:1px solid var(--ink);padding:clamp(40px,6vw,78px) 0}
+.story-row{padding:18px 0;border-top:1px solid var(--line)}
+.story-row>span{border:1px solid var(--line);background:transparent;color:var(--accent)}
+.skill-panel .tags{gap:6px}
+.skill-panel .tag{background:none;border-color:#a4a39a;font-size:.76rem}
+.skill-panel>h3,.education>h3{font-weight:700;letter-spacing:.09em}
+.timeline li{border-left:1px solid var(--accent)}
+.section-head{border-top:1px solid var(--ink);padding:22px 0 20px}
+.section-head h2{font-size:clamp(1.7rem,3.8vw,3.1rem);letter-spacing:-.055em;line-height:1.04}
+.section-head span{font-size:.77rem}
+.project,.extra-card{display:grid;border:1px solid var(--ink);background:var(--surface);color:var(--ink);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.project-copy,.extra-copy{padding:clamp(24px,4vw,48px)}
+.project-copy h3,.extra-copy h3,.curated-card .extra-copy h3{font-size:clamp(2.6rem,5.6vw,5.1rem);letter-spacing:-.073em;line-height:.93;margin:10px 0 17px}
+.project-copy p,.extra-copy p:not(.mono){color:#4d4d47;line-height:1.6;max-width:49ch}
+.project-copy .mono,.extra-copy .mono{color:var(--accent);font-size:.74rem;letter-spacing:.06em}
+.project-copy .tag,.extra-copy .tag{color:var(--ink);background:transparent;border-color:#a9a79c;font-size:.75rem}
+.project-copy .button,.extra-copy .button{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.project-copy .button:hover,.extra-copy .button:hover{background:var(--accent);border-color:var(--accent)}
+.extra-card:has(.project-art){grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.project-art,.diagram .project-art,.diagram:has(.project-art){min-height:340px;background:#141411}
+.project-art,.diagram{border-color:var(--ink)}
+.project-art .concept-art{object-fit:contain;inset:0 0 48px;width:100%;height:calc(100% - 48px)}
+.project-art .technical-art{inset:0 0 48px;padding:12px 20px;background:#222521}
+.project-art::after{display:none}
+.art-caption{left:0;right:0;bottom:0;min-height:48px;display:flex;gap:7px;border-top:1px solid #ffffff35;background:#171815;padding:0 10px 0 12px;color:#f5f2ea}
+.art-index,.art-label{border:0;background:transparent;padding:0}
+.art-switch{border:0;border-left:1px solid #ffffff42;background:none;align-self:stretch;padding:0 12px;font-size:.68rem}
+.art-switch:hover,.art-switch[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.details{padding-top:22px;padding-bottom:32px;gap:22px}
+.details article{border-color:var(--line);padding-top:14px}
+.case-study{border-color:var(--line);margin:0 0 26px;background:var(--surface)}
+#projet .case-study{margin-top:0;margin-bottom:50px}
+.case-study summary{background:transparent;border-bottom:0}
+.case-study[open] summary{border-bottom:1px solid var(--line)}
+.case-study summary:hover{background:#ece8dd}
+.case-plus{width:34px;height:34px;border-color:var(--line)}
+.case-study[open] .case-plus{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.case-actions .case-demo{background:var(--ink);border-color:var(--ink)}
+.curated-projects{gap:15px}
+.curated-projects .case-study{margin-bottom:20px}
+.lab-shell{border-color:var(--ink);background:var(--surface)}
+.lab-panel{border-color:var(--line)}
+.lab-visual{background:#232522;border-color:var(--ink)}
+.jarvis-demo{background:#131e2a}
+.lab-status{border-radius:0}
+.visual-kicker,.demo-terminal,.jarvis-legend{font-size:.75rem}
+.lab-button,.cv-block .button{background:var(--ink);border-color:var(--ink)}
+.lab-button:hover,.cv-block .button:hover{background:var(--accent);border-color:var(--accent)}
+.lab-button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.jarvis-milestones div{background:transparent}
+.contact-card{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.contact-card>div:first-child>p:first-child,.contact-email{color:#ffb18e}
+.contact-card>div:first-child>p:not(.mono){color:#dfddd4}
+.contact-card h3{font-size:clamp(2.7rem,6.1vw,5.5rem)}
+.cv-block{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.cv-icon{border-color:var(--line);background:transparent}
+.contact-card a:focus-visible{outline-color:#ffb18e}
+.foot{border-top:1px solid var(--ink)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.extra-card:hover .concept-art,.project:hover .concept-art{transform:scale(1.018)}.project:hover,.extra-card:hover{box-shadow:none!important;border-color:var(--ink)}}
+@media(min-width:761px){.hero .workbench .bench-switch button{min-width:0}}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 36px)}
+ .about{padding:34px 0}
+ .project,.extra-card,.extra-card:has(.project-art){grid-template-columns:1fr}
+ .project-copy,.extra-copy{padding:24px}
+ .project-art,.diagram .project-art,.diagram:has(.project-art){min-height:0;aspect-ratio:3/2;border-left:0}
+ .project-art{border-top:1px solid var(--ink)}
+ .section-head h2{font-size:clamp(1.6rem,7vw,2.1rem)}
+ .bench-switch button+button,.lab-tabs button+button{border-left:0}
+ .bench-switch button,.lab-tabs button{border:1px solid var(--line)}
+ .lab-tabs,.bench-switch{border:0;gap:3px}
+ .details{padding-bottom:25px;gap:14px}
+ .art-caption{min-height:44px;padding-left:9px}
+ .project-art .concept-art{height:calc(100% - 44px);inset:0 0 44px}
+ .project-art .technical-art{inset:0 0 44px}
+}
