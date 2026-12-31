@@ -2,11 +2,12 @@
   const links = Array.from(document.querySelectorAll('.top nav a[href^="#"]'));
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   function mark() {
-    const threshold = 160;
+    const threshold = 130;
     const active = sections.reduce((current, section, index) =>
       section && section.getBoundingClientRect().top <= threshold ? index : current, -1);
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight-2;
     links.forEach((link, index) => {
-      if (index === active) link.setAttribute('aria-current', 'location');
+      if (index === (bottom ? links.length-1 : active)) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
@@ -27,6 +28,7 @@
   if (!notebook) return;
   const tabs = Array.from(notebook.querySelectorAll('[role="tab"]'));
   const panels = Array.from(notebook.querySelectorAll('[role="tabpanel"]'));
+  const labIds = ['orbit','control','fret','rick','burger','jarvis'];
   const notes = ["Exemple fictif","Explorateur interactif","Exercice de démonstration","Schéma de fonctionnement","Exemple fictif","Projet en développement"];
   const steps = [
     [
@@ -48,9 +50,13 @@
   function show(index, moveFocus = false) {
     if (index === active || index < 0 || index >= tabs.length) return;
     if (moveFocus || panels[active].contains(document.activeElement)) tabs[index].focus();
+    const previous = active;
     active = index;
     notebook.dataset.project = String(index);
-    notebook.style.setProperty('--project-offset', `${-100 * index}%`);
+    const project = labIds[index];
+    document.querySelector('#open-project').setAttribute('href','#fiche-'+project);
+    document.querySelector('#open-demo').dataset.labTarget=project;
+    notebook.style.setProperty('--direction', index>previous ? 1 : -1);
     notebook.querySelector('#bench-figure').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(tabs.length).padStart(2, '0');
     notebook.querySelector('#bench-note').textContent = notes[index];
     tabs.forEach((tab, i) => {
@@ -94,13 +100,3 @@
   }, {passive:true});
   notebook.querySelector('.bench-switch').hidden = false;
 })();
-
-;document.querySelectorAll('.art-switch').forEach(button=>{
- const panel=button.closest('.project-art'), technical=panel.querySelector('.technical-art'), art=panel.querySelector('.concept-art'), label=panel.querySelector('.art-label');
- button.addEventListener('click',()=>{
-   const show=button.getAttribute('aria-pressed')!=='true';
-   button.setAttribute('aria-pressed',String(show)); technical.hidden=!show; art.hidden=show;
-   label.textContent=show?'Schéma technique':'Illustration conceptuelle · IA';
-   button.textContent=show?'Illustration ↗':'Schéma ↗';
- });
-});

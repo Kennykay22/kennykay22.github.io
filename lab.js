@@ -23,6 +23,7 @@
     }
     if (beat !== lastBeat){beats.forEach((b,i)=>b.classList.toggle('active',i===beat));lastBeat=beat;}
     $('fret-progress').value = position;
+    if ($('fret-seek').valueAsNumber!==position) $('fret-seek').value = position;
   }
   function tick(now){
     if (!playing) return;
@@ -45,13 +46,21 @@
     $('fret-play').setAttribute('aria-pressed','true');
     frame=requestAnimationFrame(tick);
   });
+  $('fret-seek').addEventListener('input',e=>{
+    if (playing) pause();
+    position=Math.min(7.99,e.target.valueAsNumber);
+    renderFret();
+  });
   $('fret-reset').addEventListener('click',()=>{pause();position=0;renderFret()});
   $('fret-speed').addEventListener('input',e=>{speed=Number(e.target.value)/100;$('fret-speed-out').textContent=e.target.value+' %'});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   renderFret();
+  if (window.IntersectionObserver) new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting && playing) pause();
+  }).observe($('lab-fret'));
 
   function select(index,focus=false){
-    if(index<0||index>=tabs.length)return;
+    if(index===active||index<0||index>=tabs.length)return;
     if(active===2 && index!==2)pause();
     active=index;
     tabs.forEach((tab,i)=>{
@@ -61,6 +70,7 @@
       panels[i].classList.remove('lab-enter');
     });
     if(!reduce.matches)panels[index].classList.add('lab-enter');
+    panels[index].dispatchEvent(new Event('activate'));
     $('lab-count').textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0');
     if(focus)tabs[index].focus();
   }
@@ -199,7 +209,7 @@
     views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jarvisView===view)));
     const source=recalled<0?'':' Source fictive rappelée : '+categories[graph[recalled].group]+' '+(recalled+1)+'.';
     status.textContent=(view==='atlas'?(n?n+' souvenirs fictifs, '+n+' liens illustratifs.':'Atlas vide : un seul point d’origine.'):(n?states[state][1]+' '+n+' souvenirs fictifs modulent la structure.':'Origine : aucun souvenir enregistré. '+states[state][1]))+source;
-    drawGraph();
+    if(view==="atlas") drawGraph();
     particles.forEach((point,i)=>{
       const a=i*2.39996323,r=Math.sqrt((i+.5)/particles.length);
       const growth=n/100, groups=Math.min(n,5), lobe=1+growth*.3*Math.sin(a*(groups||1)+r*7);
@@ -218,10 +228,14 @@
       point.style.transform='translate('+(155+x).toFixed(2)+'px,'+(100+y).toFixed(2)+'px)';
     });
   }
-  range.addEventListener('input',()=>{recalled=-1;render()});
+  let scheduled=0;
+  range.addEventListener('input',()=>{
+    recalled=-1;
+    if(!scheduled) scheduled=requestAnimationFrame(()=>{scheduled=0;render()});
+  });
   select.addEventListener('change',render);
   levels.forEach(b=>b.addEventListener('click',()=>{range.value=b.dataset.memory;recalled=-1;render()}));
   views.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.jarvisView;render()}));
   $('jarvis-recall').addEventListener('click',()=>{const n=Number(range.value);if(!n)return;recalled=(recalled+1+n)%n;view='atlas';render()});
-  render();
+  panel.addEventListener('activate',render,{once:true});
 })();

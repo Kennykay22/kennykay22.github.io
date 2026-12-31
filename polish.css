@@ -90,7 +90,7 @@ body{background:var(--paper)}
 .bench-switch button[aria-selected="true"]{box-shadow:0 3px 8px #762b1927}
 .pipeline button{transition:background .26s var(--motion-ease),border-color .26s var(--motion-ease),transform .26s var(--motion-ease)}
 .pipeline button:active,.bench-switch button:active{transform:scale(.97)}
-.bench-track{transition:transform .46s var(--motion-ease)}
+
 @media(hover:hover) and (pointer:fine){
  .project:hover,.extra-card:hover{box-shadow:0 14px 36px #43362514}
  .extra-card:hover{border-color:#a89c87}
@@ -108,23 +108,7 @@ body{background:var(--paper)}
 @keyframes inventory-grow{from{opacity:0;transform:scaleX(.25)}to{opacity:1;transform:scaleX(1)}}
 @keyframes planet-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes notebook-signal{from{opacity:.25;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
-@media(prefers-reduced-motion:no-preference){
- .motion-enabled .hero-index{animation:portfolio-arrive .6s var(--motion-ease) both}
- .motion-enabled .hero h1{animation:portfolio-arrive .85s .08s var(--motion-ease) both}
- .motion-enabled .hero .lede{animation:portfolio-arrive .72s .2s var(--motion-ease) both}
- .motion-enabled .hero-actions{animation:portfolio-arrive .7s .3s var(--motion-ease) both}
- .motion-enabled .workbench{animation:portfolio-arrive .85s .16s var(--motion-ease) both}
- .motion-enabled [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .66s var(--motion-ease),transform .66s var(--motion-ease),box-shadow .45s var(--motion-ease),border-color .32s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
- .motion-enabled [data-reveal].is-revealed,.motion-enabled [data-reveal]:focus-within{opacity:1;transform:none}
- .motion-enabled [data-reveal].is-revealed:hover{transition-delay:0ms}
- .motion-enabled [data-diagram="fretflow"].is-revealed svg .wave-trace,
- .motion-enabled [data-diagram="ricklab"].is-revealed svg .sensor-trace{animation:portfolio-draw 1.3s .25s var(--motion-ease) both}
- .motion-enabled [data-diagram="ricklab"].is-revealed svg ellipse{animation:portal-pulse 1.5s .35s ease-in-out 2}
- .motion-enabled [data-diagram="burger"].is-revealed svg .stock-cell{transform-box:fill-box;transform-origin:left;animation:inventory-grow .65s var(--cell-delay,0ms) var(--motion-ease) both}
- .motion-enabled .project.is-revealed .diagram svg g>circle:last-of-type{animation:planet-pulse 1.4s .5s ease-in-out 2}
- .motion-enabled .extra-card:not(.curated-card).is-revealed svg circle:nth-last-of-type(-n+3){animation:planet-pulse 1.3s .3s ease-in-out 2}
- .motion-enabled .bench-bar i{animation:planet-pulse 1.1s .4s ease-in-out 2}
-}
+
 @media(prefers-reduced-motion:reduce){
  .scroll-progress{display:none!important}
  .motion-enabled [data-reveal]{opacity:1!important;transform:none!important}
@@ -146,7 +130,7 @@ body{background:var(--paper)}
 .case-study[open] .case-plus{transform:rotate(45deg);background:#a33018;color:#fffaf0;border-color:#a33018}
 .case-study summary:focus-visible{outline:2px solid #a33018;outline-offset:-3px}
 .case-inner{padding:clamp(18px,3vw,30px)}
-.case-study[open] .case-inner{animation:portfolio-arrive .36s var(--motion-ease) both}
+
 .case-role{color:#a33018;margin:0 0 18px;font-size:.78rem}
 .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .case-grid article{border-top:1px solid #d5c9b9;padding-top:12px;min-width:0}
@@ -170,7 +154,7 @@ body{background:var(--paper)}
 .lab-tabs button:hover:not([aria-selected="true"]){background:#e0d1bf}
 .lab-tabs button:focus-visible,.lab-button:focus-visible,.lab-copy select:focus-visible,.lab-copy input:focus-visible{outline:2px solid #a33018;outline-offset:3px}
 .lab-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,4vw,42px);border-top:1px solid #dfd4c6;align-items:stretch}
-.lab-panel.lab-enter{animation:portfolio-arrive .4s var(--motion-ease) both}
+
 .lab-copy{min-width:0}
 .lab-copy .lab-label{color:var(--accent);font-size:.76rem;font-weight:700;margin:0 0 8px}
 .lab-copy h4{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.02;letter-spacing:-.055em;margin:0 0 14px}
